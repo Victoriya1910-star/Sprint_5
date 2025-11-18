@@ -5,12 +5,13 @@ from locators import Locators
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 from helper import generate_registration_data
+from urls import BASE_URL
 
 
 @pytest.fixture(scope = 'function')
 def driver():
     driver = webdriver.Chrome()
-    driver.get("https://stellarburgers.education-services.ru/")
+    driver.get(BASE_URL)
     yield driver
     driver.quit()
 
